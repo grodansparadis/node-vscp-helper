@@ -5,3 +5,5 @@ build/
 third-party/
 .env
 .env.*
+.codacy/
+.github/

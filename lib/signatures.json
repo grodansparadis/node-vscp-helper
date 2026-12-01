@@ -1197,6 +1197,13 @@
       "void *"
     ]
   ],
+  "vscphlp_setKeepAlive": [
+    "int",
+    [
+      "long",
+      "unsigned long"
+    ]
+  ],
   "vscphlp_setResponseTimeout": [
     "int",
     [
