@@ -229,6 +229,8 @@ Environment variables used in examples may be visible to other processes.
 
 ## Testing
 
+The development toolchain requires Node.js 22.22.2 or later in the 22.x
+series, or 24.15.0 or later in the 24.x series. CI tests both series.
 `npm test` rebuilds the addon and runs the Mocha suite. Without
 `VSCPHELPER_LIB`, the native integration tests are reported as pending.
 To run them against the matching current helper build and verify signature
