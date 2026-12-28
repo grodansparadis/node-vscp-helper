@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: link to the documentation at the top of the README
 - Updated the CI Node.js matrix to 22 and 24 for the node-gyp 13 toolchain.
 
 ## v1.0.5 - 2026-12-01

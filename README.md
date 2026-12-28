@@ -2,6 +2,8 @@
 
 ![VSCP Logo](https://vscp.org/images/logo_100.png)
 
+**Documentation:** <https://docs.vscp.org/>
+
 Node.js bindings for the [VSCP helper library](https://github.com/grodansparadis/vscp-helper-lib).
 The development version exposes session, event, binary-frame, AES/HMAC,
 UDP/multicast, and low-level C APIs. The original `hello()` addon function
