@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v1.0.7 - 2026-12-29
+
+- README: newer npm versions block install scripts; approve node-vscp-helper and koffi and rebuild
+
 ## v1.0.6 - 2026-12-29
 
 - `eventExToJSON`, `eventExToXML`, `eventExFromJSON` and `eventExFromXML`, and raw bindings for `vscphlp_convertJSONToEvent(Ex)` and `vscphlp_convertXMLToEvent(Ex)` (196 helper functions); tests in test/convert.test.js. Reading JSON and XML needs libvscphelper 16.0.0.326 or later

@@ -23,6 +23,17 @@ Then install this package:
 npm install node-vscp-helper
 ```
 
+The package builds a native addon and uses [Koffi](https://koffi.dev/), and
+both need their install scripts. Newer npm versions block install scripts
+that are not approved and only print a warning (`install scripts blocked`),
+which leaves a package that cannot load. Approve the two packages and
+rebuild:
+
+```sh
+npm install-scripts approve node-vscp-helper koffi
+npm rebuild
+```
+
 If the native library is not on the system search path, set
 `VSCPHELPER_LIB` to its absolute path before starting Node.js, or pass that
 path to `loadHelper(path)`. The libvscphelper packages before 16.0.0.326
