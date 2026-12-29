@@ -11,18 +11,23 @@ is retained.
 
 ## Installation
 
-Install the native VSCP helper shared library separately. The shared library
-and Node.js must use the same OS and CPU architecture. Then install a version
-of this package containing the changes:
+Install the native VSCP helper shared library separately, version
+16.0.0.326 or later. On Debian, Ubuntu and Raspberry Pi OS it is the
+`libvscphelper` package from the VSCP apt repository
+(<https://apt.vscp.org>); other builds are attached to the
+[vscp-helper-lib releases](https://github.com/grodansparadis/vscp-helper-lib/releases).
+The shared library and Node.js must use the same OS and CPU architecture.
+Then install this package:
 
 ```sh
 npm install node-vscp-helper
 ```
 
-These binding changes are not yet published; install from a source checkout
-until a corresponding release is available. If the native library is not on
-the system search path, set `VSCPHELPER_LIB` to its absolute path before
-starting Node.js, or pass that path to `loadHelper(path)`.
+If the native library is not on the system search path, set
+`VSCPHELPER_LIB` to its absolute path before starting Node.js, or pass that
+path to `loadHelper(path)`. The libvscphelper packages before 16.0.0.326
+installed the library as `/usr/usr/lib/<arch>/libvscphelper16.so`, where it
+is not found without `VSCPHELPER_LIB`.
 
 ```javascript
 const { loadHelper } = require('node-vscp-helper');
@@ -184,6 +189,8 @@ Convenience operations include:
   `setBinarySecurity`, `getBinarySecurity`, `sendBinaryFrame`, and
   `receiveBinaryFrame`.
 * `sendEventEx`, `receiveEventEx`, and `blockingReceiveEventEx`.
+* `eventExToJSON`, `eventExToXML`, `eventExFromJSON`, and `eventExFromXML`
+  (the last two need libvscphelper 16.0.0.326 or later).
 * `convertMeasurementUnit`, `getMeasurementUnitInfo`, `convertMeasurementEx`,
   `loadUnitExpressions`, `loadUnitExpressionsFromString`,
   `convertMeasurementUnitExpr`, and `evalUnitExpression`.
@@ -213,10 +220,9 @@ accepts an explicit [Koffi](https://koffi.dev/) function declaration.
 structure definitions. Raw calls are low-level: all pointer arguments except
 `const char *` use `void *`, and callers must provide correctly sized buffers,
 native layouts, and the required deallocation. A declared function can be
-called only when the installed library exports it. The current native build
-exports 159 of 177 declared names; the other 18, including the legacy
-`vscphlp_encryptVscpUdpFrame` and `vscphlp_decryptVscpUdpFrame` declarations,
-raise a missing-symbol error. TLS setters are available through `api.raw`
+called only when the installed library exports it; libvscphelper 16.0.0.326
+exports all 196 declared names. With an older library a missing name raises
+a missing-symbol error. TLS setters are available through `api.raw`
 when exported; the C++ `VscpRemoteTcpIf` class is not directly wrapped.
 
 ## Security limits

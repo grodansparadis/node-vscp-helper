@@ -227,6 +227,20 @@
       "unsigned char"
     ]
   ],
+  "vscphlp_convertJSONToEvent": [
+    "int",
+    [
+      "void *",
+      "str"
+    ]
+  ],
+  "vscphlp_convertJSONToEventEx": [
+    "int",
+    [
+      "void *",
+      "str"
+    ]
+  ],
   "vscphlp_convertLevel1MeasuremenToLevel2Double": [
     "int",
     [
@@ -337,6 +351,20 @@
     [
       "void *",
       "void *"
+    ]
+  ],
+  "vscphlp_convertXMLToEvent": [
+    "int",
+    [
+      "void *",
+      "str"
+    ]
+  ],
+  "vscphlp_convertXMLToEventEx": [
+    "int",
+    [
+      "void *",
+      "str"
     ]
   ],
   "vscphlp_copyVSCPEvent": [

@@ -7,6 +7,11 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v1.0.6 - 2026-12-29
+
+- `eventExToJSON`, `eventExToXML`, `eventExFromJSON` and `eventExFromXML`, and raw bindings for `vscphlp_convertJSONToEvent(Ex)` and `vscphlp_convertXMLToEvent(Ex)` (196 helper functions); tests in test/convert.test.js. Reading JSON and XML needs libvscphelper 16.0.0.326 or later
+- vscp-helper-lib submodule updated to v16.0.0.326 (packages install under /usr instead of /usr/usr; event dates read from JSON and XML are no longer a month late)
+- README: install section (the bindings are published; libvscphelper from apt.vscp.org; VSCPHELPER_LIB for the /usr/usr packages before 16.0.0.326) and the current export count
 - Docs: link to the documentation at the top of the README
 - Updated the CI Node.js matrix to 22 and 24 for the node-gyp 13 toolchain.
 
